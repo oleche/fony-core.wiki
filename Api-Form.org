@@ -1,6 +1,7 @@
 API Form model is the layer of validation for the fields sent to the API.
 
-## How it works?
+** How it works?
+
 The `CoreController` provides a `validateField` method.
 
 ```PHP
@@ -18,7 +19,8 @@ This method gets executed by the GenericController and the GenericActionControll
 
 This method will validate each field provided against the endpoint and the http method.
 
-## Fields
+** Fields
+
 The fields folow a very simple definition in the database:
 ```
 {
@@ -33,7 +35,8 @@ The fields folow a very simple definition in the database:
     "method": STRING //
 }
 ```
-## Field types
+** Field types
+
 Currently Fony API Forms supports 12 different types. The way they do is they evaluate over a regular expression. New types can be added into the `api_field_type` table. The current definitions are:
 - 1: *string*: regex: '/^.{1,1500}$/'
 - 2: *integer*: regex: '/^[0-9]+$/'
