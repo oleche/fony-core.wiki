@@ -1,0 +1,52 @@
+API Form model is the layer of validation for the fields sent to the API.
+
+## How it works?
+The `CoreController` provides a `validateField` method.
+
+```PHP
+    /**
+     * Validates the request based on the validated fields in the database.
+     *
+     * @param $fields array of fields
+     * @param $endpoint String URL
+     * @param $method POST PUT GET DELETE
+     * @return BOOLEAN the request complies with the validation
+     */
+    protected function validateFields(array $fields, string $endpoint, string $method);
+```
+This method gets executed by the GenericController and the GenericActionController classes.
+
+This method will validate each field provided against the endpoint and the http method.
+
+## Fields
+The fields folow a very simple definition in the database:
+```
+{
+    "endpoint": STRING, //the endpoint URI
+    "field": STRING, //the field name
+    "id_type": INT, //from the field types
+    "sample": '', //A string with a sample of the field if needed
+    "internal": 1|0, //TBD
+    "required": 1|0, //Determines if the field is required
+    "blank": 1|0, //determines if the field cannot be blank
+    "scopes": STRING, //TBD
+    "method": STRING //
+}
+```
+## Field types
+Currently Fony API Forms supports 12 different types. The way they do is they evaluate over a regular expression. New types can be added into the `api_field_type` table. The current definitions are:
+- 1: *string*: regex: '/^.{1,1500}$/'
+- 2: *integer*: regex: '/^[0-9]+$/'
+- 3: *float*: regex: '!\\d+(?:\\.\\d+)?!'
+- 4: *email*: regex: '/[-0-9a-zA-Z.+_]+@[-0-9a-zA-Z.+_]+\\.[a-zA-Z]{2,4}/'
+- 5: *password*: regex: '/^([0-9A-Za-z@.]{4,14})$/'
+- 6: *url*: regex: '#((http|https|ftp)://(\\S*?\\.\\S*?))(\\s|\\;|\\)|\\]|\\[|\\{|\\}|,|\\"|\'\'|:|\\<|$|\\.\\s)#ie'
+- 7: *MD5*: regex: '/^[a-f0-9]{32}$/i'
+- 8: *username*: regex: '/^[a-z0-9_-]{3,16}$/'
+- 9: *boolean*: regex: '/^[1|0]$/'
+- 10: *date*: regex: '/^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$/'
+- 11: *string and empty*: regex: '/^$|^.{1,1500}$/'
+- 12" *grant_type*: regex: '/^(password|client_credentials|refresh_token)$/'
+
+
+NOTE: The database model needs to be cached and as the caching functionality is still in progress in dbcore, caching is not supported yet.
